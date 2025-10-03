@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Woof Grove</title>
+    <meta name="description" content="Detailed view of premium dog leash with specifications, reviews, and purchase options.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'woof-brown': '#8B4513',
+                        'woof-cream': '#F5F5DC',
+                        'woof-gold': '#DAA520',
+                        'woof-dark': '#2C1810'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-sans bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html">
+                        <img src="logo.png" alt="Woof Grove" class="h-12 w-auto">
+                    </a>
+                    <span class="ml-3 text-2xl font-bold text-woof-dark">Woof Grove</span>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="text-gray-900 hover:text-woof-brown transition-colors duration-300 font-medium">Home</a>
+                        <a href="products.html" class="text-woof-brown font-semibold">Products</a>
+                        <a href="index.html#about" class="text-gray-900 hover:text-woof-brown transition-colors duration-300 font-medium">About</a>
+                        <a href="index.html#contact" class="text-gray-900 hover:text-woof-brown transition-colors duration-300 font-medium">Contact</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="wishlist-toggle" class="relative p-3 text-gray-900 hover:text-woof-brown transition-all duration-300 bg-woof-cream/30 hover:bg-woof-cream rounded-full">
+                        <i class="fas fa-heart text-xl"></i>
+                        <span id="wishlist-count" class="absolute -top-1 -right-1 bg-gradient-to-r from-woof-brown to-woof-gold text-white text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold shadow-lg">0</span>
+                    </button>
+                    
+                    <button id="cart-toggle" class="relative p-3 text-gray-900 hover:text-woof-brown transition-all duration-300 bg-woof-cream/30 hover:bg-woof-cream rounded-full">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-gradient-to-r from-woof-brown to-woof-gold text-white text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold shadow-lg">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Detail Section -->
+    <section class="pt-20 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Breadcrumb -->
+            <nav class="mb-8">
+                <ol class="flex items-center space-x-2 text-sm">
+                    <li><a href="index.html" class="text-gray-500 hover:text-woof-brown">Home</a></li>
+                    <li><i class="fas fa-chevron-right text-gray-400"></i></li>
+                    <li><a href="products.html" class="text-gray-500 hover:text-woof-brown">Products</a></li>
+                    <li><i class="fas fa-chevron-right text-gray-400"></i></li>
+                    <li><span class="text-woof-brown font-medium">Classic Leather Leash</span></li>
+                </ol>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Product Images -->
+                <div class="space-y-4">
+                    <div class="bg-white rounded-3xl p-8 shadow-xl border border-gray-100">
+                        <div class="relative overflow-hidden rounded-2xl">
+                            <img id="main-image" src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Classic Leather Leash" class="w-full h-96 object-cover">
+                            
+                            <!-- Stock indicator -->
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                    <i class="fas fa-check mr-1"></i>In Stock
+                                </span>
+                            </div>
+                            
+                            <!-- Sale badge -->
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                    -25% OFF
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Thumbnail images -->
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="cursor-pointer border-2 border-woof-brown rounded-lg overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Thumbnail 1" class="w-full h-20 object-cover">
+                        </div>
+                        <div class="cursor-pointer border-2 border-gray-200 rounded-lg overflow-hidden hover:border-woof-brown transition-colors">
+                            <img src="https://images.unsplash.com/photo-1551717743-49959800b1f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Thumbnail 2" class="w-full h-20 object-cover">
+                        </div>
+                        <div class="cursor-pointer border-2 border-gray-200 rounded-lg overflow-hidden hover:border-woof-brown transition-colors">
+                            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Thumbnail 3" class="w-full h-20 object-cover">
+                        </div>
+                        <div class="cursor-pointer border-2 border-gray-200 rounded-lg overflow-hidden hover:border-woof-brown transition-colors">
+                            <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Thumbnail 4" class="w-full h-20 object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Information -->
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex items-center space-x-4 mb-4">
+                            <span class="bg-gradient-to-r from-woof-brown to-woof-gold text-white px-4 py-2 rounded-full text-sm font-bold">
+                                Classic Collection
+                            </span>
+                            <div class="flex items-center space-x-1">
+                                <div class="flex text-woof-gold">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">(127 reviews)</span>
+                            </div>
+                        </div>
+                        
+                        <h1 class="text-4xl font-bold text-woof-dark mb-4">Classic Leather Leash</h1>
+                        <p class="text-xl text-gray-700 mb-6">Premium leather leash with brass hardware. Perfect for everyday walks with your beloved companion.</p>
+                        
+                        <div class="flex items-center space-x-4 mb-6">
+                            <span class="text-4xl font-bold text-woof-brown">$89</span>
+                            <span class="text-2xl text-gray-400 line-through">$120</span>
+                            <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm font-bold">Save $31</span>
+                        </div>
+                    </div>
+
+                    <!-- Product Options -->
+                    <div class="space-y-6">
+                        <!-- Size Selection -->
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-900 mb-3">Size</label>
+                            <div class="flex space-x-3">
+                                <button class="size-option border-2 border-woof-brown bg-woof-brown text-white px-6 py-3 rounded-lg font-medium transition-all duration-300">
+                                    Small (4ft)
+                                </button>
+                                <button class="size-option border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:border-woof-brown transition-all duration-300">
+                                    Medium (6ft)
+                                </button>
+                                <button class="size-option border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:border-woof-brown transition-all duration-300">
+                                    Large (8ft)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Color Selection -->
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-900 mb-3">Color</label>
+                            <div class="flex space-x-3">
+                                <button class="color-option border-2 border-woof-brown bg-woof-brown text-white px-6 py-3 rounded-lg font-medium transition-all duration-300">
+                                    Brown
+                                </button>
+                                <button class="color-option border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:border-woof-brown transition-all duration-300">
+                                    Black
+                                </button>
+                                <button class="color-option border-2 border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:border-woof-brown transition-all duration-300">
+                                    Tan
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div>
+                            <label class="block text-lg font-semibold text-gray-900 mb-3">Quantity</label>
+                            <div class="flex items-center space-x-4">
+                                <button class="quantity-btn w-12 h-12 bg-gray-200 hover:bg-gray-300 rounded-lg flex items-center justify-center transition-colors">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <span class="quantity-display text-2xl font-bold text-woof-brown w-16 text-center">1</span>
+                                <button class="quantity-btn w-12 h-12 bg-gray-200 hover:bg-gray-300 rounded-lg flex items-center justify-center transition-colors">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="space-y-4">
+                        <div class="flex space-x-4">
+                            <button onclick="addToCart('classic-leather', 1)" class="flex-1 bg-gradient-to-r from-woof-brown to-woof-gold text-white py-4 rounded-2xl font-bold text-lg hover:from-woof-gold hover:to-woof-brown transition-all duration-500 transform hover:scale-105 shadow-xl">
+                                <i class="fas fa-shopping-cart mr-3"></i>Add to Cart
+                            </button>
+                            <button onclick="toggleWishlist('classic-leather')" class="wishlist-toggle w-16 h-16 bg-woof-cream hover:bg-woof-brown text-woof-brown hover:text-white rounded-2xl flex items-center justify-center transition-all duration-300" data-product-id="classic-leather">
+                                <i class="far fa-heart text-2xl"></i>
+                            </button>
+                        </div>
+                        
+                        <button class="w-full border-2 border-woof-brown text-woof-brown py-4 rounded-2xl font-bold text-lg hover:bg-woof-brown hover:text-white transition-all duration-500 transform hover:scale-105">
+                            <i class="fas fa-bolt mr-3"></i>Buy Now
+                        </button>
+                    </div>
+
+                    <!-- Product Features -->
+                    <div class="bg-gradient-to-r from-woof-cream/30 to-white p-6 rounded-2xl border border-woof-brown/10">
+                        <h3 class="text-xl font-bold text-woof-dark mb-4">Key Features</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-woof-brown"></i>
+                                <span class="text-gray-700">Premium Leather</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-woof-brown"></i>
+                                <span class="text-gray-700">Brass Hardware</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-woof-brown"></i>
+                                <span class="text-gray-700">Lifetime Warranty</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-woof-brown"></i>
+                                <span class="text-gray-700">Handcrafted</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Info -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                        <h3 class="text-xl font-bold text-woof-dark mb-4">Shipping & Returns</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-shipping-fast text-woof-brown"></i>
+                                <span class="text-gray-700">Free shipping on orders over $75</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-undo text-woof-brown"></i>
+                                <span class="text-gray-700">30-day return policy</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-shield-alt text-woof-brown"></i>
+                                <span class="text-gray-700">Lifetime warranty included</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Reviews Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-woof-dark mb-12 text-center">Customer Reviews</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <!-- Review Summary -->
+                <div class="lg:col-span-1">
+                    <div class="bg-gradient-to-br from-woof-cream to-white p-8 rounded-2xl shadow-lg border border-woof-brown/10">
+                        <h3 class="text-2xl font-bold text-woof-dark mb-6">Overall Rating</h3>
+                        <div class="text-center mb-6">
+                            <div class="text-6xl font-bold text-woof-brown mb-2">4.8</div>
+                            <div class="flex justify-center text-woof-gold text-2xl mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-gray-600">Based on 127 reviews</p>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-sm text-gray-600 w-8">5★</span>
+                                <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-woof-gold h-2 rounded-full" style="width: 85%"></div>
+                                </div>
+                                <span class="text-sm text-gray-600">108</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-sm text-gray-600 w-8">4★</span>
+                                <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-woof-gold h-2 rounded-full" style="width: 12%"></div>
+                                </div>
+                                <span class="text-sm text-gray-600">15</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-sm text-gray-600 w-8">3★</span>
+                                <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-woof-gold h-2 rounded-full" style="width: 2%"></div>
+                                </div>
+                                <span class="text-sm text-gray-600">3</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-sm text-gray-600 w-8">2★</span>
+                                <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-woof-gold h-2 rounded-full" style="width: 1%"></div>
+                                </div>
+                                <span class="text-sm text-gray-600">1</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-sm text-gray-600 w-8">1★</span>
+                                <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-woof-gold h-2 rounded-full" style="width: 0%"></div>
+                                </div>
+                                <span class="text-sm text-gray-600">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews List -->
+                <div class="lg:col-span-2">
+                    <div class="space-y-6">
+                        <!-- Review 1 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-woof-brown to-woof-gold rounded-full flex items-center justify-center text-white font-bold">
+                                        SM
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Sarah M.</h4>
+                                        <div class="flex text-woof-gold">
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="text-sm text-gray-500">2 days ago</span>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed">
+                                "Absolutely love this leash! The quality is outstanding and my dog seems so much more comfortable during our walks. The leather is soft but durable, and the brass hardware adds a nice touch. Worth every penny!"
+                            </p>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-woof-brown to-woof-gold rounded-full flex items-center justify-center text-white font-bold">
+                                        JD
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">John D.</h4>
+                                        <div class="flex text-woof-gold">
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="text-sm text-gray-500">1 week ago</span>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed">
+                                "Excellent craftsmanship! The leash has held up perfectly through all weather conditions. My dog is a strong puller and this leash has never failed me. Highly recommend to any dog owner looking for quality."
+                            </p>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-woof-brown to-woof-gold rounded-full flex items-center justify-center text-white font-bold">
+                                        AL
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Alex L.</h4>
+                                        <div class="flex text-woof-gold">
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                            <i class="fas fa-star text-sm"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="text-sm text-gray-500">2 weeks ago</span>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed">
+                                "Beautiful design and amazing quality. The leather has aged beautifully and the hardware still looks brand new after months of daily use. This is exactly what I was looking for - a leash that's both functional and stylish."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out z-50 border-l border-gray-200">
+        <div class="flex flex-col h-full">
+            <div class="flex items-center justify-between p-6 border-b border-gray-200 bg-woof-cream">
+                <h2 class="text-xl font-semibold text-woof-dark flex items-center">
+                    <i class="fas fa-shopping-cart mr-2 text-woof-brown"></i>Shopping Cart
+                </h2>
+                <button id="cart-close" class="text-gray-500 hover:text-gray-700 hover:bg-white rounded-full p-2 transition-all duration-300">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+                <div class="text-center py-8">
+                    <i class="fas fa-shopping-cart text-4xl text-gray-300 mb-4 block"></i>
+                    <p class="text-gray-500">Your cart is empty</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 p-6 bg-gray-50">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold text-gray-700">Total:</span>
+                    <span id="cart-total" class="text-2xl font-bold text-woof-brown">$0.00</span>
+                </div>
+                <button id="checkout-btn" class="w-full bg-woof-brown text-white py-4 rounded-lg font-semibold hover:bg-woof-dark transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
+                    <i class="fas fa-credit-card mr-2"></i>Proceed to Checkout
+                </button>
+                <p class="text-xs text-gray-500 text-center mt-3">
+                    <i class="fas fa-lock mr-1"></i>Secure checkout
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Product detail specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeProductDetail();
+        });
+
+        function initializeProductDetail() {
+            // Size selection
+            document.querySelectorAll('.size-option').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.size-option').forEach(btn => {
+                        btn.classList.remove('border-woof-brown', 'bg-woof-brown', 'text-white');
+                        btn.classList.add('border-gray-300', 'text-gray-700');
+                    });
+                    this.classList.add('border-woof-brown', 'bg-woof-brown', 'text-white');
+                    this.classList.remove('border-gray-300', 'text-gray-700');
+                });
+            });
+
+            // Color selection
+            document.querySelectorAll('.color-option').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.color-option').forEach(btn => {
+                        btn.classList.remove('border-woof-brown', 'bg-woof-brown', 'text-white');
+                        btn.classList.add('border-gray-300', 'text-gray-700');
+                    });
+                    this.classList.add('border-woof-brown', 'bg-woof-brown', 'text-white');
+                    this.classList.remove('border-gray-300', 'text-gray-700');
+                });
+            });
+
+            // Quantity controls
+            let quantity = 1;
+            const quantityDisplay = document.querySelector('.quantity-display');
+            
+            document.querySelectorAll('.quantity-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.querySelector('.fa-plus')) {
+                        quantity++;
+                    } else if (this.querySelector('.fa-minus') && quantity > 1) {
+                        quantity--;
+                    }
+                    quantityDisplay.textContent = quantity;
+                });
+            });
+
+            // Image thumbnails
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.addEventListener('click', function() {
+                    const mainImage = document.getElementById('main-image');
+                    mainImage.src = this.src;
+                });
+            });
+        }
+    </script>
+</body>
+</html>
